@@ -75,10 +75,12 @@ cmsDriver.py Phase2 -s L1,L1TrackTrigger \
 # HIGH-LEVEL TRIGGER STEP #
 #-------------------------#
 # Updated the same things as in L1T step: geometry, era.
+# NEW: added --procModifiers mtd_at_hlt  \
 cmsDriver.py Phase2 -s L1P2GT,HLT:75e33 --processName=HLTX \
 	--conditions auto:phase2_realistic_T35 \
 	--geometry ExtendedRun4D128 \
 	--era Phase2C26I13M9 \
+	--procModifiers mtd_at_hlt  \
 	--eventcontent FEVTDEBUGHLT \
 	--customise SLHCUpgradeSimulations/Configuration/aging.customise_aging_1000 \
 	--filein file:output_Phase2_L1T.root \
@@ -88,11 +90,14 @@ cmsDriver.py Phase2 -s L1P2GT,HLT:75e33 --processName=HLTX \
 
 # Test it runs
 #edmConfigDump Phase2_L1P2GT_HLT.py > HLT_75e33_D110_cfg.py
-edmConfigDump Phase2_L1P2GT_HLT.py > HLT_75e33_D128_cfg.py
+#edmConfigDump Phase2_L1P2GT_HLT.py > HLT_75e33_D128_cfg.py
+edmConfigDump Phase2_L1P2GT_HLT.py > HLT_75e33_D128_mtd_cfg.py
 
 
 # Test it runs
 #cmsRun HLT_75e33_D110_cfg.py
-cmsRun HLT_75e33_D128_cfg.py
+#cmsRun HLT_75e33_D128_cfg.py
+cmsRun HLT_75e33_D128_mtd_cfg.py
+
 
 
